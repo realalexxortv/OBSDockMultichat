@@ -32,5 +32,6 @@ WantedBy=default.target
 EOF
 
 systemctl --user daemon-reload
-systemctl --user enable --now obs-multichat.service
+systemctl --user enable obs-multichat.service
+systemctl --user restart obs-multichat.service
 echo "Installed and started obs-multichat.service (http://127.0.0.1:4747)"
