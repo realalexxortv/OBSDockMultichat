@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OBS MultiChat</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="status-pills">
+      <button id="pill-twitch" class="pill pill-twitch" type="button" title="Click to filter Twitch">
+        <span class="dot"></span>
+        <span class="pill-label">Twitch</span>
+      </button>
+      <button id="pill-youtube" class="pill pill-youtube" type="button" title="Click to filter YouTube">
+        <span class="dot"></span>
+        <span class="pill-label">YouTube</span>
+      </button>
+      <button id="pill-all" class="pill pill-reset hidden" type="button" title="Show both platforms">All</button>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-reconnect" class="icon-btn" type="button" title="Reconnect chats">↻</button>
+      <button id="btn-clear" class="icon-btn" type="button" title="Clear chat">⌫</button>
+      <button id="btn-settings" class="icon-btn" type="button" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <section id="settings-drawer" class="settings-drawer hidden" aria-label="Settings">
+    <form id="settings-form">
+      <div class="field-group">
+        <label for="input-twitch">Twitch Channel</label>
+        <input id="input-twitch" type="text" placeholder="e.g. alexxortv" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field-group">
+        <label for="input-youtube">YouTube Handle or Channel URL</label>
+        <input id="input-youtube" type="text" placeholder="e.g. @alexxortv or youtube.com/@handle" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field-group">
+        <label for="input-yt-override">YouTube Live URL Override <span class="muted">(optional, for unlisted streams)</span></label>
+        <div class="inline-input">
+          <input id="input-yt-override" type="text" placeholder="Auto-detect from channel above" autocomplete="off" spellcheck="false">
+          <button id="btn-clear-override" class="small-btn" type="button" title="Clear override">✕</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="grid-2">
+        <label class="range-label">
+          <span>Dock Font: <strong id="val-font">13</strong>px</span>
+          <input id="input-font" type="range" min="10" max="24" step="1">
+        </label>
+        <label class="range-label">
+          <span>Overlay Font: <strong id="val-ov-font">15</strong>px</span>
+          <input id="input-ov-font" type="range" min="11" max="28" step="1">
+        </label>
+      </div>
+
+      <div class="grid-2">
+        <label class="range-label">
+          <span>Overlay Fade: <strong id="val-ov-fade">30</strong>s</span>
+          <input id="input-ov-fade" type="range" min="0" max="120" step="5">
+        </label>
+        <label class="range-label">
+          <span>Overlay Max: <strong id="val-ov-max">12</strong></span>
+          <input id="input-ov-max" type="range" min="4" max="30" step="1">
+        </label>
+      </div>
+
+      <div class="checks">
+        <label><input id="chk-compact" type="checkbox"> Compact rows</label>
+        <label><input id="chk-time" type="checkbox"> Timestamps</label>
+        <label><input id="chk-avatars" type="checkbox"> YT avatars</label>
+        <label><input id="chk-thirdparty" type="checkbox"> 7TV / BTTV / FFZ</label>
+        <label><input id="chk-platform" type="checkbox"> Platform icons</label>
+      </div>
+
+      <div class="drawer-footer">
+        <button id="btn-save" class="primary-btn" type="submit">Save &amp; Connect</button>
+        <button id="btn-copy-overlay" class="secondary-btn" type="button">Copy Overlay URL</button>
+        <button id="btn-test" class="secondary-btn" type="button">Test Events</button>
+      </div>
+      <div id="settings-toast" class="toast"></div>
+    </form>
+  </section>
+
+  <main id="chat-viewport" class="chat-viewport">
+    <div id="empty-state" class="empty-state">
+      <div class="empty-title">Combined Twitch + YouTube Chat</div>
+      <div class="empty-sub">Open <strong>⚙</strong> above to set your Twitch channel and YouTube <code>@handle</code>.</div>
+    </div>
+    <div id="chat-list" class="chat-list"></div>
+  </main>
+
+  <button id="scroll-pill" class="scroll-pill hidden" type="button">↓ New messages</button>
+
+  <script type="module" src="/dock.js"></script>
+</body>
+</html>

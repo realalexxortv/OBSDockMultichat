@@ -1,0 +1,9 @@
+{
+  "name": "obs-multichat",
+  "private": true,
+  "type": "module",
+  "description": "Combined Twitch + YouTube live chat dock and overlay for OBS Studio",
+  "scripts": {
+    "start": "node src/server.js"
+  }
+}
