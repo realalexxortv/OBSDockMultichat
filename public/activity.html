@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OBS MultiChat — Activity Feed</title>
+  <link rel="stylesheet" href="/activity.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-group">
+      <span class="dock-title">Activity</span>
+      <span id="unread-badge" class="unread-badge hidden">0</span>
+      <button id="pill-eventsub" class="pill" type="button" data-state="idle" title="Twitch Follows & Channel Points status">
+        <span class="dot"></span>
+        <span class="pill-label">Follows</span>
+      </button>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-read-all" class="icon-btn" type="button" title="Mark all read">✓</button>
+      <button id="btn-clear" class="icon-btn" type="button" title="Clear activity history">⌫</button>
+      <button id="btn-setup" class="icon-btn" type="button" title="Twitch Follows Setup & Test">⚙</button>
+    </div>
+  </header>
+
+  <section id="setup-drawer" class="setup-drawer hidden" aria-label="Activity Setup">
+    <div class="setup-header">
+      <strong>Twitch Follows &amp; Channel Points (EventSub)</strong>
+      <span id="es-status-text" class="es-status">Not connected</span>
+    </div>
+    <p class="setup-hint">
+      Twitch Subs, Bits, Raids &amp; YouTube Super Chats/Members work automatically.
+      For real-time <strong>Twitch Follows &amp; Channel Points</strong>, create a free app at
+      <code>dev.twitch.tv/console/apps/create</code> with Redirect URL:
+    </p>
+    <div class="copy-row">
+      <code id="redirect-uri" class="uri-box">http://localhost:4747/auth/twitch/callback</code>
+      <button id="btn-copy-redirect" class="small-btn" type="button">Copy</button>
+    </div>
+
+    <form id="auth-form">
+      <div class="field-group">
+        <label for="input-client-id">Twitch Client ID</label>
+        <input id="input-client-id" type="text" placeholder="Paste Client ID" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field-group">
+        <label for="input-client-secret">Client Secret <span class="muted">(optional — enables auto-refresh forever)</span></label>
+        <input id="input-client-secret" type="password" placeholder="Leave blank for Public app" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="drawer-actions">
+        <button id="btn-save-creds" class="secondary-btn" type="submit">Save Keys</button>
+        <button id="btn-connect-twitch" class="primary-btn" type="button">Connect Twitch</button>
+        <button id="btn-copy-login" class="secondary-btn" type="button" title="Copy login link to paste in your browser">Copy Login URL</button>
+        <button id="btn-disconnect-twitch" class="danger-btn hidden" type="button">Disconnect</button>
+      </div>
+    </form>
+
+    <div class="divider"></div>
+    <div class="drawer-actions">
+      <button id="btn-test-activity" class="secondary-btn" type="button">Send Test Events</button>
+      <span id="setup-toast" class="toast"></span>
+    </div>
+  </section>
+
+  <nav class="filter-bar" aria-label="Event filters">
+    <button class="chip active" data-cat="all" type="button">All</button>
+    <button class="chip" data-cat="follow" type="button">Follows</button>
+    <button class="chip" data-cat="sub" type="button">Subs</button>
+    <button class="chip" data-cat="money" type="button">Bits/Super</button>
+    <button class="chip" data-cat="raid" type="button">Raids</button>
+    <button class="chip" data-cat="points" type="button">Points</button>
+    <button id="chip-unread" class="chip chip-toggle" type="button">Unread</button>
+    <span class="filter-spacer"></span>
+    <button id="chip-tw" class="chip chip-plat" data-plat="twitch" type="button" title="Filter Twitch">TW</button>
+    <button id="chip-yt" class="chip chip-plat" data-plat="youtube" type="button" title="Filter YouTube">YT</button>
+  </nav>
+
+  <main id="feed-viewport" class="feed-viewport">
+    <div id="empty-state" class="empty-state">
+      <div class="empty-title">No activity yet</div>
+      <div class="empty-sub">
+        Subs, Gift Subs, Bits, Raids, Super Chats, Memberships, and Twitch Follows will appear here.
+        Click any card to mark it handled.
+      </div>
+    </div>
+    <div id="feed-list" class="feed-list"></div>
+  </main>
+
+  <script type="module" src="/activity.js"></script>
+</body>
+</html>

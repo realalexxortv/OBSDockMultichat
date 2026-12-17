@@ -16,6 +16,9 @@ Lightweight, zero-dependency Node.js app that combines **Twitch** and **YouTube*
   - Highlight cards for **Super Chats, Super Stickers, Memberships, and Gifted Memberships**
 - **OBS Dock UI (`http://127.0.0.1:4747`):**
   - Native OBS dark styling, clickable Twitch/YouTube status & filter pills, smart auto-scroll, built-in settings drawer, and a **Test Events** preview button
+- **Activity Feed Dock (`http://127.0.0.1:4747/activity`):**
+  - Second OBS dock dedicated to persistent, filterable alerts: Twitch **Subs, Gift Subs, Bits, Raids** + YouTube **Super Chats, Super Stickers, Memberships, Gifted Memberships** (zero auth), plus optional **Twitch EventSub WebSocket** login for real-time **Twitch Follows** and **Channel Point Redemptions**
+  - Click any card to mark handled/dimmed (persisted to disk across restarts)
 - **Transparent Stream Overlay (`http://127.0.0.1:4747/overlay`):**
   - Transparent OBS Browser Source with slide-in animation and configurable auto-fade, font size, and max messages (live-synced from the dock or via query params like `?fade=25&font=16&max=10`)
 
@@ -44,5 +47,12 @@ In OBS: **Docks → Custom Browser Docks…** → Name: `MultiChat`, URL: `http:
 
 > **Linux / Wayland note:** OBS Studio hides **Custom Browser Docks…** when running natively on Wayland because CEF browser panels require X11 window embedding (`cef_get_xdisplay`). Launch OBS with `QT_QPA_PLATFORM=xcb obs` (PipeWire capture still works via XDG Desktop Portal), or use a native Qt6 Wayland dock plugin.
 
-### 2. Optional Stream Overlay (`http://127.0.0.1:4747/overlay`)
+### 2. Activity Feed Dock (`http://127.0.0.1:4747/activity`)
+In OBS: **Docks → Custom Browser Docks…** → Name: `Activity Feed`, URL: `http://127.0.0.1:4747/activity`.
+
+To also enable real-time **Twitch Follows & Channel Point Redemptions** via EventSub:
+1. Create a free app at https://dev.twitch.tv/console/apps/create with OAuth Redirect URL `http://localhost:4747/auth/twitch/callback`
+2. Open **⚙** in the Activity Feed dock, paste your **Client ID** (and optional **Client Secret** for automatic token refresh), click **Save Keys**, and click **Connect Twitch**.
+
+### 3. Optional Stream Overlay (`http://127.0.0.1:4747/overlay`)
 In OBS: **Sources → `+` → Browser** → URL: `http://127.0.0.1:4747/overlay`.
